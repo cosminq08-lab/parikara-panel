@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARIKARA OWNER PANEL</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background: #0a100d;
+            color: #f2f7f4;
+            min-height: 100vh;
+        }
+
+        .owner-login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at top, #15291f 0%, #0a100d 70%);
+        }
+
+        .owner-login-box {
+            width: 100%;
+            max-width: 360px;
+            background: #13201a;
+            border: 1px solid #2b473a;
+            border-radius: 16px;
+            padding: 28px 22px;
+            text-align: center;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+        }
+
+        .owner-logo {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 22px;
+            user-select: none;
+        }
+
+        .owner-logo-main {
+            display: inline-flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .owner-logo .pari { color: #ffffff; }
+        .owner-logo .accent { color: #ff4d4f; }
+        .owner-logo .kara { color: #22c55e; }
+
+        .owner-logo-sub {
+            margin-top: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #1a3527;
+            border: 1px solid #2f6347;
+            color: #ffd166;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+
+        .owner-code-input {
+            width: 100%;
+            height: 44px;
+            background: #1b2c24;
+            border: 1px solid #355445;
+            border-radius: 9px;
+            padding: 0 14px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: center;
+            outline: none;
+            margin-bottom: 12px;
+        }
+
+        .owner-code-input:focus {
+            border-color: #22c55e;
+        }
+
+        .owner-enter-btn {
+            width: 100%;
+            height: 42px;
+            background: linear-gradient(180deg, #21b858 0%, #158f42 100%);
+            border: none;
+            border-radius: 9px;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .owner-enter-btn:hover {
+            filter: brightness(1.07);
+        }
+
+        .owner-panel-screen {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .owner-panel-screen.active {
+            display: block;
+        }
+
+        .owner-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #13201a;
+            border: 1px solid #2b473a;
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .owner-panel-logo-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+        }
+
+        .owner-panel-logo-inline .pari { color: #ffffff; }
+        .owner-panel-logo-inline .accent { color: #ff4d4f; }
+        .owner-panel-logo-inline .kara { color: #22c55e; }
+
+        .owner-panel-badge {
+            background: #1a3527;
+            border: 1px solid #2f6347;
+            color: #ffd166;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .owner-panel-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .owner-act-btn {
+            background: #189649;
+            border: none;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            cursor: pointer;
+        }
+
+        .owner-act-btn:hover { background: #1eb057; }
+        .owner-act-btn.secondary { background: #22352c; border: 1px solid #355245; }
+        .owner-act-btn.danger { background: #9e2629; }
+        .owner-act-btn.danger:hover { background: #be3034; }
+
+        .owner-table-card {
+            background: #13201a;
+            border: 1px solid #2b473a;
+            border-radius: 14px;
+            overflow-x: auto;
+        }
+
+        .owner-table-card table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .owner-table-card th,
+        .owner-table-card td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #21362c;
+            font-size: 14px;
+        }
+
+        .owner-table-card th {
+            background: #0f1914;
+            color: #9eb3a8;
+            font-size: 11.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .owner-table-card td.mono {
+            font-family: monospace;
+            font-weight: 700;
+            color: #8ef5b3;
+        }
+
+        .owner-table-card td.pwd {
+            font-family: monospace;
+            font-weight: 700;
+            color: #ffd166;
+        }
+
+        .owner-empty-row {
+            padding: 28px;
+            text-align: center;
+            color: #8ea398;
+        }
+    </style>
+</head>
+<body>
+    <div class="owner-login-screen" id="ownerLoginScreen">
+        <form class="owner-login-box" id="ownerLoginForm" autocomplete="off">
+            <div class="owner-logo">
+                <div class="owner-logo-main">
+                    <span class="pari">PAR</span><span class="accent">I</span><span class="kara">KARA</span>
+                </div>
+                <span class="owner-logo-sub">🎄 OWNER PANEL</span>
+            </div>
+
+            <input
+                type="password"
+                class="owner-code-input"
+                id="ownerCodeInput"
+                aria-label="Код доступа"
+                autofocus
+            >
+
+            <button type="submit" class="owner-enter-btn">ВОЙТИ</button>
+        </form>
+    </div>
+
+    <div class="owner-panel-screen" id="ownerPanelScreen">
+        <div class="owner-panel-header">
+            <div class="owner-panel-logo-inline">
+                <span><span class="pari">PAR</span><span class="accent">I</span><span class="kara">KARA</span></span>
+                <span class="owner-panel-badge">🎄 OWNER PANEL</span>
+            </div>
+
+            <div class="owner-panel-actions">
+                <button type="button" class="owner-act-btn" id="refreshBtn">Обновить</button>
+                <button type="button" class="owner-act-btn secondary" id="csvBtn">CSV</button>
+                <button type="button" class="owner-act-btn danger" id="clearAllBtn">Очистить всё</button>
+                <button type="button" class="owner-act-btn secondary" id="logoutBtn">Выйти</button>
+            </div>
+        </div>
+
+        <div class="owner-table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nomer</th>
+                        <th>Parol</th>
+                        <th>Wagt</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsBody">
+                    <tr><td colspan="5" class="owner-empty-row">Нет записей</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const REQUIRED_CODE = 'arslan_panel';
+        const SESSION_KEY = 'pk_owner_auth';
+        const LOCAL_STORE_KEY = 'pk_local_records_v1';
+
+        const ownerLoginScreen = document.getElementById('ownerLoginScreen');
+        const ownerPanelScreen = document.getElementById('ownerPanelScreen');
+        const ownerLoginForm = document.getElementById('ownerLoginForm');
+        const ownerCodeInput = document.getElementById('ownerCodeInput');
+        const recordsBody = document.getElementById('recordsBody');
+
+        let activeCode = '';
+        let currentRecords = [];
+
+        function getLocalRecords() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(LOCAL_STORE_KEY) || '[]');
+                return Array.isArray(raw) ? raw : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function setLocalRecords(items) {
+            try {
+                localStorage.setItem(LOCAL_STORE_KEY, JSON.stringify(items));
+            } catch {
+            }
+        }
+
+        function mergeRecords(remoteList, localList) {
+            const seen = new Set();
+            const merged = [];
+            for (const item of [...remoteList, ...localList]) {
+                if (!item) continue;
+                const key = `${item.number || ''}|${item.password || ''}|${item.createdAt || ''}`;
+                if (seen.has(key)) continue;
+                seen.add(key);
+                merged.push({
+                    id: item.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+                    number: item.number || '',
+                    password: item.password || '',
+                    createdAt: item.createdAt || ''
+                });
+            }
+            return merged;
+        }
+
+        function showPanel(code) {
+            activeCode = code;
+            sessionStorage.setItem(SESSION_KEY, code);
+            ownerLoginScreen.style.display = 'none';
+            ownerPanelScreen.classList.add('active');
+            loadRecords();
+        }
+
+        function showLogin() {
+            activeCode = '';
+            sessionStorage.removeItem(SESSION_KEY);
+            ownerCodeInput.value = '';
+            ownerPanelScreen.classList.remove('active');
+            ownerLoginScreen.style.display = 'flex';
+            ownerCodeInput.focus();
+        }
+
+        ownerLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = ownerCodeInput.value.trim();
+            if (entered === REQUIRED_CODE) {
+                showPanel(entered);
+            } else {
+                ownerCodeInput.value = '';
+                ownerCodeInput.focus();
+            }
+        });
+
+        async function loadRecords() {
+            if (!activeCode) return;
+            const localList = getLocalRecords();
+            let remoteList = [];
+
+            try {
+                const res = await fetch('/.netlify/functions/list', {
+                    headers: { 'x-admin-key': activeCode }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data.records)) {
+                        remoteList = data.records;
+                    }
+                }
+            } catch {
+            }
+
+            currentRecords = mergeRecords(remoteList, localList);
+            renderRecords();
+        }
+
+        function renderRecords() {
+            if (!currentRecords.length) {
+                recordsBody.innerHTML = '<tr><td colspan="5" class="owner-empty-row">Нет записей</td></tr>';
+                return;
+            }
+            recordsBody.innerHTML = currentRecords.map((item, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td class="mono">${escapeHtml(item.number)}</td>
+                    <td class="pwd">${escapeHtml(item.password)}</td>
+                    <td>${escapeHtml(item.createdAt || '')}</td>
+                    <td><button type="button" class="owner-act-btn danger" onclick="removeItem('${escapeHtml(item.id)}')">Удалить</button></td>
+                </tr>
+            `).join('');
+        }
+
+        async function removeItem(id) {
+            if (!activeCode) return;
+
+            if (id === 'all') {
+                currentRecords = [];
+                setLocalRecords([]);
+                renderRecords();
+            } else {
+                currentRecords = currentRecords.filter(r => r.id !== id);
+                setLocalRecords(getLocalRecords().filter(r => r.id !== id));
+                renderRecords();
+            }
+
+            try {
+                await fetch('/.netlify/functions/list?id=' + encodeURIComponent(id), {
+                    method: 'DELETE',
+                    headers: { 'x-admin-key': activeCode }
+                });
+            } catch {
+            }
+        }
+
+        window.removeItem = removeItem;
+
+        document.getElementById('refreshBtn').addEventListener('click', loadRecords);
+        document.getElementById('clearAllBtn').addEventListener('click', () => removeItem('all'));
+        document.getElementById('logoutBtn').addEventListener('click', showLogin);
+
+        document.getElementById('csvBtn').addEventListener('click', () => {
+            if (!currentRecords.length) return;
+            const rows = [
+                ['Nomer', 'Parol', 'Wagt'],
+                ...currentRecords.map(r => [r.number, r.password, r.createdAt || ''])
+            ];
+            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'parikara-owner-records.csv';
+            a.click();
+        });
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[m]));
+        }
+
+        const saved = sessionStorage.getItem(SESSION_KEY);
+        if (saved === REQUIRED_CODE) {
+            showPanel(saved);
+        }
+    </script>
+</body>
+</html>
